@@ -27,3 +27,10 @@ Options -Indexes
 <Files "contact-config.php">
   Require all denied
 </Files>
+
+# --- Keep the staging copy out of search engines ---
+<IfModule mod_headers.c>
+  <If "%{HTTP_HOST} =~ /^staging\./">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
