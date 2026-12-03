@@ -40,6 +40,7 @@ One-time setup:
 1. In SiteGround Site Tools → Devs → SSH Keys Manager, create a key and note the hostname, username and port (18765).
 2. In this repo: Settings → Secrets and variables → Actions, add:
    - `SG_SSH_KEY` — the private key
+   - `SG_SSH_PASSPHRASE` — the password SiteGround asked for when creating the key
    - `SG_SSH_HOST` — the SSH hostname
    - `SG_SSH_USER` — the SSH username
    - `SG_SSH_PORT` — `18765`

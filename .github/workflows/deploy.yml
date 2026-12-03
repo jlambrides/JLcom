@@ -45,6 +45,7 @@ jobs:
       - name: Upload over SSH (rsync)
         env:
           SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
           SSH_HOST: ${{ secrets.SG_SSH_HOST }}
           SSH_USER: ${{ secrets.SG_SSH_USER }}
           SSH_PORT: ${{ secrets.SG_SSH_PORT }}
@@ -53,6 +54,10 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          # SiteGround keys come with a passphrase; unlock this temporary copy with it.
+          if [ -n "$SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N '' -f ~/.ssh/deploy_key >/dev/null
+          fi
           ssh-keyscan -p "${SSH_PORT:-18765}" "$SSH_HOST" >> ~/.ssh/known_hosts
           # --delete removes stale files, but never the server-only form settings.
           rsync -az --delete --exclude 'contact-config.php' \
