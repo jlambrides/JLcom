@@ -64,15 +64,15 @@ const jsonLd = {
           <div>
             <h2 class="kicker">Contact</h2>
             <ul>
-              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a href={`mailto:${site.email}`} target="_blank" rel="noopener">{site.email}</a></li>
               <li><a href={site.phoneHref}>{site.phone}</a> <span class="muted">US</span></li>
             </ul>
           </div>
           <div>
             <h2 class="kicker">Follow</h2>
             <ul>
-              <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
-              <li><a href={site.x} rel="me noopener">X / @jlambrides</a></li>
+              <li><a href={site.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+              <li><a href={site.x} target="_blank" rel="me noopener noreferrer">X / @jlambrides</a></li>
             </ul>
           </div>
         </div>
