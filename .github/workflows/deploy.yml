@@ -54,8 +54,11 @@ jobs:
           SSH_HOST: ${{ secrets.SG_SSH_HOST }}
           SSH_USER: ${{ secrets.SG_SSH_USER }}
           SSH_PORT: ${{ secrets.SG_SSH_PORT }}
-          REMOTE_PATH: ${{ inputs.target == 'production' && secrets.SG_REMOTE_PATH_PROD || secrets.SG_REMOTE_PATH }}
+          TARGET: ${{ inputs.target }}
+          PATH_STAGING: ${{ secrets.SG_REMOTE_PATH }}
+          PATH_PROD: ${{ secrets.SG_REMOTE_PATH_PROD }}
         run: |
+          if [ "$TARGET" = "production" ]; then REMOTE_PATH="$PATH_PROD"; else REMOTE_PATH="$PATH_STAGING"; fi
           if [ -z "$REMOTE_PATH" ]; then echo "No upload folder is set for this target (missing secret)."; exit 1; fi
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
