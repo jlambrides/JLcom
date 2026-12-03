@@ -35,7 +35,7 @@ import { site } from '../data/site';
         <h2 class="h2">John Lambrides</h2>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p><a href={site.phoneHref}>{site.phone}</a> <span class="muted">US mobile</span></p>
-        <p>{site.whatsapp} <span class="muted">WhatsApp</span></p>
+        <p><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">{site.whatsapp}</a> <span class="muted">WhatsApp</span></p>
         <div class="cta-row"><a class="btn-text" href={site.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a><a class="btn-text" href={site.instagram} target="_blank" rel="me noopener noreferrer">Instagram</a></div>
       </div>
     </div>

@@ -8,6 +8,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/johnlambrides/',
   instagram: 'https://www.instagram.com/john.lambrides/',
   whatsapp: '@john.lambrides',
+  whatsappHref: 'https://wa.me/19175872876',
   x: 'https://x.com/jlambrides',
   indigoGorilla: 'https://indigogorilla.com',
   nav: [
