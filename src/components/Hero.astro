@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  image: ImageMetadata;
+  alt?: string;
+  kicker: string;
+  lines: string[];
+  lede: string;
+  short?: boolean;
+  position?: string;
+}
+const { image, alt = '', kicker, lines, lede, short = false } = Astro.props;
+// Crop every hero to the keyframes' 16:10 frame without upscaling the source.
+const w = Math.floor(Math.min(image.width, image.height * 1.6));
+const h = Math.round(w / 1.6);
+const widths = [640, 960, 1440, 1920].filter((x) => x < w).concat(w);
+---
+<section class:list={['hero', { 'hero--short': short }]}>
+  <Picture
+    class="hero-media"
+    src={image}
+    alt={alt}
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes="100vw"
+    width={w}
+    height={h}
+    fit="cover"
+    loading="eager"
+    fetchpriority="high"
+    pictureAttributes={{ class: 'hero-media' }}
+  />
+  <slot name="overlay" />
+  <div class="wrap hero-body">
+    <p class="kicker">{kicker}</p>
+    <h1 class="headline">{lines.map((l, i) => <span class="ln">{l}{i < lines.length - 1 ? ' ' : ''}</span>)}</h1>
+    <p class="lede">{lede}</p>
+    <slot />
+  </div>
+</section>

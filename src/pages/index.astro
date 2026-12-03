@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import HomeHud from '../components/HomeHud.astro';
+import hero from '../assets/hero-home.jpg';
+
+const quotes = [
+  { name: 'Scott Cimock', text: 'He is a thought leader with a high degree of technical aptitude and has provided us consultative advise on a plethora of our digital marketing programs. He has helped us with countless strategic initiatives that have allowed us to improve our offerings and solutions for clients. John is an organized, efficient, team player and has an excellent rapport with clients, partners and industry professionals.' },
+  { name: 'Sean Smith', text: 'A person with great background and deep experience of modern business solutions. He’s always prepared, finds the right decision makers, and constantly adds value to stakeholders. His engagement style is open and inviting to questions, progressive, and thorough.' },
+  { name: 'Andre Fink', text: 'A consummate professional. He has the ability to drive the broader strategy and key business topics with a customer. He does a great job of pulling in the broader team to support a strategic customer and is extremely diligent.' },
+];
+---
+<Base
+  title="John Lambrides — Digital Strategist"
+  description="I turn data, systems, and analytics into revenue, using advanced tools including AI. Strategy, digital marketing, and systems that close the gap."
+>
+  <Hero
+    image={hero}
+    alt="Aerial view of a superyacht under way, overlaid with illustrative data lines"
+    kicker="Data runs through the work"
+    lines={['Creating solutions that', 'generate revenue.']}
+    lede="I turn data, systems, and analytics into revenue — using advanced tools, including AI. I can do this for you too."
+  >
+    <HomeHud slot="overlay" />
+    <div class="cta-row">
+      <a class="btn-text" href="/contact/">Let’s talk</a>
+      <a class="btn-text" href="/bio/">Read the bio</a>
+    </div>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap reveal">
+      <p class="kicker">How I help</p>
+      <h2 class="h2">What would change if your data and your systems finally served the same goal?</h2>
+      <p class="lede">I help a core team do the work of an entire company — with the right strategy, the right systems, and the right tools. For more than twenty years I have sold and shaped digital work for global corporations and ambitious startups: commerce platforms, SaaS, and digital marketing that has to show up on the bottom line.</p>
+      <p class="body">I lead Indigo Gorilla, the digital practice I founded in 2013. The same discipline I use there is what I bring to you.</p>
+      <div class="cta-row"><a class="btn-text" href="/now/">What I’m doing now</a></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="kicker">What colleagues say</p>
+      <div class="quotes">
+        {quotes.map((q) => (
+          <figure class="reveal">
+            <blockquote><p>“{q.text}”</p></blockquote>
+            <figcaption>{q.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="cta-row"><a class="btn-text" href="/contact/">Work with me</a></div>
+    </div>
+  </section>
+</Base>

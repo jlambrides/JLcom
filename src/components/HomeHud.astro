@@ -1,0 +1,74 @@
+---
+// Illustrative data overlay for the home hero, drawn as live SVG rather than
+// baked into the photo. It shares the photo's 16:10 frame and "cover" crop
+// (preserveAspectRatio slice), so every pin stays on the same part of the
+// yacht at any screen size. Numbers and shapes are decorative, not client data.
+const bars = (x: number, base: number, heights: number[], w = 15, gap = 3) =>
+  heights.map((h, i) => ({ x: x + i * (w + gap), y: base - h, w, h }));
+const boardBars = bars(1444, 248, [22, 34, 27, 52, 42, 62, 54, 70]);
+const mixBars = bars(1435, 573, [22, 46, 34, 58, 52, 76, 64], 19, 3);
+const grid = Array.from({ length: 17 }, (_, i) => i * 100);
+---
+<svg class="hud" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g>
+    {grid.map((v) => <line class="grid" x1={v} y1="0" x2={v} y2="1000" />)}
+    {grid.slice(0, 11).map((v) => <line class="grid" x1="0" y1={v} x2="1600" y2={v} />)}
+  </g>
+
+  <!-- signals arriving from the left -->
+  <path class="flow" d="M0 168 C60 172 120 250 199 352" />
+  <path class="flow" d="M0 258 C70 262 130 300 199 352" />
+  <path class="flow" d="M0 372 C60 372 130 366 199 352" />
+  <path class="flow" d="M0 446 C70 440 150 410 199 352" />
+  <path class="flow" d="M0 540 C90 530 130 440 199 352" />
+  <path class="flow" d="M199 352 C230 300 300 200 411 176 C440 170 465 150 482 131" />
+
+  <!-- the main thread through the vessel -->
+  <path class="flow flow--solid" d="M199 352 C250 350 300 330 341 299 C440 300 560 340 641 379 C760 450 880 640 958 795" />
+  <path class="flow" d="M641 379 C700 470 750 560 782 635" />
+
+  <!-- out to the panels -->
+  <path class="flow" d="M482 131 C700 120 980 110 1187 172" />
+  <path class="flow" d="M782 635 C960 640 1160 590 1300 556" />
+  <path class="flow" d="M958 795 C1040 850 1180 830 1312 795" />
+
+  <circle class="ring" cx="641" cy="379" r="44" /><circle class="ring" cx="641" cy="379" r="84" />
+  <circle class="ring" cx="641" cy="379" r="132" /><circle class="ring" cx="641" cy="379" r="204" />
+  <circle class="ring" cx="482" cy="131" r="34" /><circle class="ring" cx="482" cy="131" r="66" />
+
+  <circle class="pin" cx="199" cy="352" r="5" /><circle class="pin" cx="341" cy="299" r="5" />
+  <circle class="pin" cx="411" cy="176" r="4" /><circle class="pin" cx="482" cy="131" r="4" />
+  <circle class="pin" cx="641" cy="379" r="5" /><circle class="pin" cx="782" cy="635" r="4" />
+  <circle class="pin" cx="958" cy="795" r="4" />
+
+  <text class="tag" x="429" y="161">Sensors</text>
+  <text class="tag" x="666" y="373">Guest flow</text>
+  <text class="tag" x="973" y="802">Charter routing</text>
+
+  <g>
+    <rect class="panel" x="88" y="160" width="178" height="52" rx="8" />
+    <text class="p-kicker" x="100" y="179">PIPELINE</text>
+    <text class="p-title" x="100" y="200">Signals in, plan out</text>
+  </g>
+
+  <g>
+    <path class="frame" d="M1244 142 H1230 V156 M1230 356 V370 H1244" />
+    <rect class="panel" x="1187" y="148" width="233" height="73" rx="8" />
+    <text class="p-kicker" x="1201" y="169">CHARTER BOARD</text>
+    <text class="p-title" x="1201" y="189">Route + guest signals</text>
+    <text class="p-note" x="1201" y="206">Illustrative — not live client figures</text>
+    <g>{boardBars.map((b) => <rect class="bar" x={b.x} y={b.y} width={b.w} height={b.h} />)}</g>
+  </g>
+
+  <g>
+    <path class="frame" d="M1254 441 H1241 V454 M1241 632 V645 H1254" />
+    <rect class="panel" x="1207" y="460" width="207" height="67" rx="8" />
+    <text class="p-kicker" x="1218" y="479">MIX</text>
+    <text class="p-title" x="1218" y="499">Itinerary · House · Deck</text>
+    <text class="p-note" x="1218" y="516">How the work is structured</text>
+    <circle class="donut" cx="1347" cy="551" r="30" stroke="#5b76d6" pathLength="100" stroke-dasharray="46 54" transform="rotate(20 1347 551)" />
+    <circle class="donut" cx="1347" cy="551" r="30" stroke="#6ab8ee" pathLength="100" stroke-dasharray="30 70" transform="rotate(186 1347 551)" />
+    <circle class="donut" cx="1347" cy="551" r="30" stroke="#c9b874" pathLength="100" stroke-dasharray="24 76" transform="rotate(294 1347 551)" />
+    <g>{mixBars.map((b) => <rect class="bar" x={b.x} y={b.y} width={b.w} height={b.h} />)}</g>
+  </g>
+</svg>

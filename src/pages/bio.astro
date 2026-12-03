@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import hero from '../assets/hero-bio.jpg';
+---
+<Base
+  title="Bio — John Lambrides"
+  description="Electrical engineer and digital strategist. More than twenty years advising global companies and startups on commerce, SaaS, and digital marketing."
+>
+  <Hero
+    image={hero}
+    alt="A fighter jet climbing steeply, trailing vapour against a blue sky"
+    kicker="About"
+    lines={['Plan your flight', 'and fly your plan.']}
+    lede="Gorilla 1 taught me lessons I still use every day — plan the work, then fly the plan. That discipline is how I help teams move from a good idea to a result you can measure."
+  />
+
+  <section class="section">
+    <div class="wrap reveal">
+      <p class="kicker">Bio</p>
+      <h2 class="h2">An electrical engineer who learned to sell the future.</h2>
+      <p class="lede">I’m an electrical engineer who has consulted on and sold leading-edge digital solutions for more than twenty years. I have worked with some of the largest global corporations, and with extremely innovative startups.</p>
+      <p class="body">My training in commerce platforms, SaaS solutions, and digital marketing lets me take a consultative approach — and help you solve the issues that actually affect the bottom line. I can do this for you too.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap reveal">
+      <p class="kicker">Also on this site</p>
+      <h2 class="h2">The work behind the practice — and what I’m building now.</h2>
+      <div class="cta-row">
+        <a class="btn-text" href="/resume/">Read the resume</a>
+        <a class="btn-text" href="/now/">What I’m doing now</a>
+        <a class="btn-text" href="/contact/">Let’s talk</a>
+      </div>
+    </div>
+  </section>
+</Base>

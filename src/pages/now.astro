@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import hero from '../assets/hero-now.jpg';
+import { site } from '../data/site';
+const tools = ['ChatGPT', 'Claude', 'Claude Code', 'Perplexity', 'Grok'];
+---
+<Base
+  title="Now — John Lambrides"
+  description="What I’m building now: Indigo Gorilla, Hoodaya 2.0, and AI-run operations with ChatGPT, Claude, Claude Code, Perplexity, and Grok."
+>
+  <Hero
+    image={hero}
+    alt="Aurora over a fjord at night"
+    kicker="Now"
+    lines={['The practice, the rebuild,', 'and the tools I run.']}
+    lede="Still the digital strategist behind Indigo Gorilla — now building Hoodaya 2.0, running the work with a modern AI stack, and helping clients staff the jobs that used to stall the day."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cols">
+        <div class="col reveal">
+          <p class="kicker">The practice</p>
+          <h3 class="h3">Indigo Gorilla</h3>
+          <p>I still lead the studio I founded in 2013. Strategy, solutions, and marketing — and a new way to staff the company itself. I can do this for you too.</p>
+          <a class="btn-text" href={site.indigoGorilla}>Visit Indigo Gorilla</a>
+        </div>
+        <div class="col reveal">
+          <p class="kicker">The rebuild</p>
+          <h3 class="h3">Hoodaya 2.0</h3>
+          <p>I founded Hoodaya. Indigo Gorilla is the development arm. Hoodaya 1.0 was a WordPress site with 42 plugins, already past its limit. I refused to keep patching it. Hoodaya 2.0 is a ground-up rebuild — a real data layer, built for what’s next.</p>
+          <a class="btn-text" href={site.indigoGorilla}>Read the case</a>
+        </div>
+        <div class="col reveal">
+          <p class="kicker">The tools</p>
+          <h3 class="h3">How I run the work</h3>
+          <p>I run business and personal operations with a set of AI tools, used simply and on purpose:</p>
+          <p>{tools.join(' · ')}</p>
+          <p>The longer use cases live on indigogorilla.com. Here, the point is this: the tools are already in the work, and I can set up the same kind of system for you.</p>
+        </div>
+      </div>
+      <div class="cta-row"><a class="btn-text" href="/contact/">Let’s talk about your team</a></div>
+    </div>
+  </section>
+</Base>
