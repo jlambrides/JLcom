@@ -59,7 +59,9 @@ jobs:
             ssh-keygen -p -P "$SSH_PASSPHRASE" -N '' -f ~/.ssh/deploy_key >/dev/null
           fi
           ssh-keyscan -p "${SSH_PORT:-18765}" "$SSH_HOST" >> ~/.ssh/known_hosts
-          # --delete removes stale files, but never the server-only form settings.
-          rsync -az --delete --exclude 'contact-config.php' \
+          # --delete removes stale pages, but never the server-only form settings.
+          # Old fingerprinted assets in _astro/ are kept ("P" = protect), so a page
+          # still held in SiteGround's cache keeps working after a new deploy.
+          rsync -az --delete --exclude 'contact-config.php' --filter 'P _astro/***' \
             -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-18765}" \
             dist/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/"
