@@ -6,6 +6,8 @@ export const site = {
   phoneHref: 'tel:+14074952278',
   // TODO(John): confirm the exact LinkedIn profile URL.
   linkedin: 'https://www.linkedin.com/in/johnlambrides/',
+  instagram: 'https://www.instagram.com/john.lambrides/',
+  whatsapp: '@john.lambrides',
   x: 'https://x.com/jlambrides',
   indigoGorilla: 'https://indigogorilla.com',
   nav: [

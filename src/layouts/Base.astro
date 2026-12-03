@@ -17,7 +17,7 @@ const jsonLd = {
   email: `mailto:${site.email}`,
   telephone: site.phone,
   worksFor: { '@type': 'Organization', name: 'Indigo Gorilla', url: site.indigoGorilla },
-  sameAs: [site.linkedin, site.x],
+  sameAs: [site.linkedin, site.instagram, site.x],
 };
 ---
 <!doctype html>
@@ -66,12 +66,14 @@ const jsonLd = {
             <ul>
               <li><a href={`mailto:${site.email}`} target="_blank" rel="noopener">{site.email}</a></li>
               <li><a href={site.phoneHref}>{site.phone}</a> <span class="muted">US</span></li>
+              <li>{site.whatsapp} <span class="muted">WhatsApp</span></li>
             </ul>
           </div>
           <div>
             <h2 class="kicker">Follow</h2>
             <ul>
               <li><a href={site.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+              <li><a href={site.instagram} target="_blank" rel="me noopener noreferrer">Instagram</a></li>
               <li><a href={site.x} target="_blank" rel="me noopener noreferrer">X / @jlambrides</a></li>
             </ul>
           </div>
