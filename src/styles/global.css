@@ -81,6 +81,35 @@ h1, h2, h3, .wordmark { font-family: var(--serif); font-weight: 600; font-variat
 .hero .kicker { margin-bottom: 18px; }
 .hero .lede { margin-top: 26px; }
 
+/* Hero with a side panel (contact form above the fold) */
+.hero-body--split { display: grid; gap: 40px 64px; align-items: end; }
+@media (min-width: 980px) {
+  .hero-body--split { grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr); }
+  .hero-body--split .headline { font-size: clamp(34px, 4.3vw, 62px); }
+}
+.panel {
+  background: rgb(10 10 37 / 0.74); border: 1px solid rgb(254 251 238 / 0.14); border-radius: 16px;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); padding: clamp(22px, 2.2vw, 32px);
+}
+.hero .panel .kicker { margin-bottom: 20px; color: var(--cream); }
+.panel .form { gap: 16px; }
+.panel .form .label { color: var(--cream-soft); font-size: 14px; }
+.panel .form input, .panel .form textarea { border-bottom-color: rgb(254 251 238 / 0.3); padding: 4px 0 9px; font-size: 16px; }
+.panel .form textarea { min-height: 76px; }
+.panel .submit { padding: 17px 28px; }
+/* Short laptop screens: tighten the panel so Send stays clear of the dock */
+@media (min-width: 980px) and (max-height: 800px) {
+  .panel { padding: 20px 24px; }
+  .hero .panel .kicker { margin-bottom: 12px; }
+  .panel .form { gap: 10px; }
+  .panel .form textarea { min-height: 48px; }
+  .panel .submit { padding: 13px 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-aside { animation: rise 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-top) var(--section-bottom); }
 .section--alt { background: var(--bg-2); }
@@ -199,10 +228,10 @@ h1, h2, h3, .wordmark { font-family: var(--serif); font-weight: 600; font-variat
 
 /* ---------- Motion: CSS only, and only if the visitor allows it ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-body > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero-body > :nth-child(2) { animation-delay: 0.08s; }
-  .hero-body > :nth-child(3) { animation-delay: 0.16s; }
-  .hero-body > :nth-child(4) { animation-delay: 0.24s; }
+  .hero-copy > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-copy > :nth-child(4) { animation-delay: 0.24s; }
   .hud .flow { animation: flow 1.6s linear infinite; }
   .hud .flow--solid { animation: none; }
   .hud .ring { animation: pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }

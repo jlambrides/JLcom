@@ -14,20 +14,9 @@ import { site } from '../data/site';
     kicker="Let’s talk"
     lines={['I solve the problems', 'between your systems', 'and your revenue.']}
     lede="Let me know what you’re up against. We’ll discuss the roles, the systems, and how we can solve for them."
-  />
-
-  <section class="section">
-    <div class="wrap contact-grid">
-      <div class="direct reveal">
-        <p class="kicker">Direct</p>
-        <h2 class="h2">John Lambrides</h2>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p><a href={site.phoneHref}>{site.phone}</a> <span class="muted">US mobile</span></p>
-        <p class="muted">Skype — john.lambrides</p>
-        <div class="cta-row"><a class="btn-text" href={site.linkedin} rel="me noopener">LinkedIn</a></div>
-      </div>
-      <div class="reveal">
-        <p class="kicker">Send a note</p>
+  >
+    <div slot="aside" class="panel">
+      <h2 class="kicker">Send a note</h2>
         <form class="form" method="post" action="/contact.php">
           <label><span class="label">Name</span><input name="name" autocomplete="name" required maxlength="100" /></label>
           <label><span class="label">Email</span><input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
@@ -36,6 +25,18 @@ import { site } from '../data/site';
           <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
           <button class="submit" type="submit">Send</button>
         </form>
+    </div>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="direct reveal">
+        <p class="kicker">Direct</p>
+        <h2 class="h2">John Lambrides</h2>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a href={site.phoneHref}>{site.phone}</a> <span class="muted">US mobile</span></p>
+        <p class="muted">Skype — john.lambrides</p>
+        <div class="cta-row"><a class="btn-text" href={site.linkedin} rel="me noopener">LinkedIn</a></div>
       </div>
     </div>
   </section>

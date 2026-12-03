@@ -14,6 +14,7 @@ const { image, alt = '', kicker, lines, lede, short = false } = Astro.props;
 // Crop every hero to the keyframes' 16:10 frame without upscaling the source.
 const w = Math.floor(Math.min(image.width, image.height * 1.6));
 const h = Math.round(w / 1.6);
+const hasAside = Astro.slots.has('aside');
 const widths = [640, 960, 1440, 1920].filter((x) => x < w).concat(w);
 ---
 <section class:list={['hero', { 'hero--short': short }]}>
@@ -32,10 +33,13 @@ const widths = [640, 960, 1440, 1920].filter((x) => x < w).concat(w);
     pictureAttributes={{ class: 'hero-media' }}
   />
   <slot name="overlay" />
-  <div class="wrap hero-body">
-    <p class="kicker">{kicker}</p>
-    <h1 class="headline">{lines.map((l, i) => <span class="ln">{l}{i < lines.length - 1 ? ' ' : ''}</span>)}</h1>
-    <p class="lede">{lede}</p>
-    <slot />
+  <div class:list={['wrap', 'hero-body', { 'hero-body--split': hasAside }]}>
+    <div class="hero-copy">
+      <p class="kicker">{kicker}</p>
+      <h1 class="headline">{lines.map((l, i) => <span class="ln">{l}{i < lines.length - 1 ? ' ' : ''}</span>)}</h1>
+      <p class="lede">{lede}</p>
+      <slot />
+    </div>
+    {hasAside && <div class="hero-aside"><slot name="aside" /></div>}
   </div>
 </section>
