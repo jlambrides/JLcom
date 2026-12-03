@@ -1,0 +1,60 @@
+name: Build and deploy to SiteGround
+
+# Builds on every push so a broken build is caught early.
+# Deploys ONLY when started by hand (Actions tab → Run workflow → deploy: true),
+# so nothing goes live without an explicit decision.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Upload the built site to SiteGround'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Upload over SSH (rsync)
+        env:
+          SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SSH_USER: ${{ secrets.SG_SSH_USER }}
+          SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+          REMOTE_PATH: ${{ secrets.SG_REMOTE_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${SSH_PORT:-18765}" "$SSH_HOST" >> ~/.ssh/known_hosts
+          # --delete removes stale files, but never the server-only form settings.
+          rsync -az --delete --exclude 'contact-config.php' \
+            -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-18765}" \
+            dist/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/"
