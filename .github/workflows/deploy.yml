@@ -12,6 +12,11 @@ on:
         description: 'Upload the built site to SiteGround'
         type: boolean
         default: false
+      target:
+        description: 'Where to upload: staging preview or the live site'
+        type: choice
+        options: [staging, production]
+        default: staging
 
 permissions:
   contents: read
@@ -49,8 +54,9 @@ jobs:
           SSH_HOST: ${{ secrets.SG_SSH_HOST }}
           SSH_USER: ${{ secrets.SG_SSH_USER }}
           SSH_PORT: ${{ secrets.SG_SSH_PORT }}
-          REMOTE_PATH: ${{ secrets.SG_REMOTE_PATH }}
+          REMOTE_PATH: ${{ inputs.target == 'production' && secrets.SG_REMOTE_PATH_PROD || secrets.SG_REMOTE_PATH }}
         run: |
+          if [ -z "$REMOTE_PATH" ]; then echo "No upload folder is set for this target (missing secret)."; exit 1; fi
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
